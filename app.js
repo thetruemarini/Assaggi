@@ -19,7 +19,7 @@
 // ============================================================
 // 1. Impostazioni
 // ============================================================
-const APP_VERSION = '3';
+const APP_VERSION = '4';
 const STORAGE_KEY = 'assaggi.v1';   // nome storico: non cambiarlo, contiene i dati salvati
 const SCHEMA_VERSION = 3;           // formato dei dati (v3 = chiavi leggibili, voti 1-10)
 const MIN_SCORE = 1;
@@ -418,18 +418,45 @@ function renderFriendsView() {
 // 6. Pannelli
 // ============================================================
 let focusBeforeSheet = null;
+let savedScrollY = 0;
+
+const isSheetOpen = () => $('#sheet').classList.contains('open');
+
+/*
+  Blocca lo scorrimento della pagina sotto il pannello.
+  Safari su iPhone ignora overflow:hidden sul body, quindi il body viene "fissato"
+  nella posizione attuale e rimesso a posto alla chiusura.
+*/
+function lockPageScroll() {
+  savedScrollY = window.scrollY;
+  document.body.style.top = `-${savedScrollY}px`;
+  document.body.classList.add('scroll-locked');
+}
+
+function unlockPageScroll() {
+  document.body.classList.remove('scroll-locked');
+  document.body.style.top = '';
+  window.scrollTo(0, savedScrollY);
+}
 
 function openSheet(html) {
-  focusBeforeSheet = document.activeElement;
-  $('#sheet-panel').innerHTML = html;
-  $('#sheet').classList.add('open');
+  if (!isSheetOpen()) {            // se un pannello è già aperto (es. da dettaglio a modifica) si sostituisce il contenuto
+    focusBeforeSheet = document.activeElement;
+    lockPageScroll();
+    $('#sheet').classList.add('open');
+  }
+  const panel = $('#sheet-panel');
+  panel.innerHTML = html;
+  panel.scrollTop = 0;
   $$('[data-close-sheet]').forEach(b => b.addEventListener('click', closeSheet));
-  setTimeout(() => $('#sheet-panel').querySelector('input, textarea, button')?.focus({ preventScroll: true }), 30);
+  setTimeout(() => panel.querySelector('input, textarea, button')?.focus({ preventScroll: true }), 30);
 }
 
 function closeSheet() {
+  if (!isSheetOpen()) return;
   $('#sheet').classList.remove('open');
-  focusBeforeSheet?.focus?.();
+  unlockPageScroll();
+  focusBeforeSheet?.focus?.({ preventScroll: true });
 }
 
 /** Pulsanti da 1 a 10. */
@@ -784,7 +811,9 @@ $$('.tab').forEach(tab => tab.addEventListener('click', () => goTo(tab.dataset.v
 $('#person-picker').addEventListener('change', e => { data.me = e.target.value; saveData(); render(); });
 $('#add-dish').addEventListener('click', () => openDishForm());
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('open')) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && isSheetOpen()) closeSheet(); });
+// Un trascinamento sullo sfondo scuro non deve muovere nulla
+$('#sheet').addEventListener('touchmove', e => { if (e.target.id === 'sheet') e.preventDefault(); }, { passive: false });
 window.addEventListener('hashchange', () => {
   const view = location.hash.slice(1);
   if (view && view !== ui.view) { ui.view = view; render(); }

@@ -5,12 +5,12 @@
     (ignorando la cache del browser e di GitHub Pages), così gli aggiornamenti arrivano subito.
   I dati (piatti e voti) non passano da qui: restano nel localStorage del telefono.
 */
-const CACHE_NAME = 'assaggi-v3';
+const CACHE_NAME = 'assaggi-v4';
 const APP_FILES = [
   './',
   './index.html',
-  './styles.css?v=3',
-  './app.js?v=3',
+  './styles.css?v=4',
+  './app.js?v=4',
   './manifest.webmanifest',
   './icon-180.png',
   './icon-192.png',

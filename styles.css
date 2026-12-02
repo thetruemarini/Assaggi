@@ -150,8 +150,14 @@ main {
   background: rgba(10, 14, 35, .55);
 }
 .sheet.open { display: flex; }
+.sheet { overscroll-behavior: contain; }
+
+/* Pagina sotto bloccata mentre il pannello è aperto (vedi lockPageScroll in app.js) */
+body.scroll-locked { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
 .panel {
   width: 100%; max-width: 640px; max-height: 92vh; overflow: auto;
+  overscroll-behavior: contain;     /* arrivati in fondo, lo scorrimento non passa alla pagina */
+  -webkit-overflow-scrolling: touch;
   padding: 22px max(4vw, 18px) calc(28px + env(safe-area-inset-bottom));
   border-radius: 22px 22px 0 0;
   background: var(--bg);
