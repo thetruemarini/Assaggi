@@ -1,302 +1,57 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Assaggi">
-<meta name="theme-color" content="#1f3fbf">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Assaggi tra amici</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: conviviale, chiaro, da tavola tra amici
-   IDEA: il foglietto della comanda di trattoria, scritto a penna blu
-   PICTURE: la lista dei piatti stessa, come righe di una comanda con i voti di ognuno
-   COLOUR and TYPE: blu cobalto dominante, carta bianca, giallo zafferano per i voti; Gloock per i nomi dei piatti, Figtree per il resto
-   LAYOUT: una colonna calma fino a 760px, barra di schede in alto, pulsante fisso per aggiungere */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1631);--paper:light-dark(#f3f5fc,#18214a);--ink:light-dark(#141a33,#eef1ff);
---soft:light-dark(#5a6183,#a9b1d8);--blue:light-dark(#1f3fbf,#8ea4ff);--blueInk:light-dark(#ffffff,#0f1631);
---line:light-dark(#d9def0,#2c3666);--gold:#f2b705;--goldInk:#2a1f00;--danger:light-dark(#b3261e,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.top{background:var(--blue);color:var(--blueInk);padding:calc(20px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 0 max(5vw,16px,env(safe-area-inset-left))}
-html{background:var(--blue)}body{min-height:100vh;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:760px;margin:0 auto}
-.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font:400 clamp(32px,7vw,46px)/1.05 Gloock,Georgia,serif;margin:0;text-wrap:balance}
-.who{display:flex;align-items:center;gap:8px;font-size:15px}
-.who select{background:var(--blueInk);color:var(--blue);border:0;border-radius:999px;padding:10px 14px;font-weight:600;min-height:44px;font-size:16px}
-.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
-.tab{background:none;border:0;color:inherit;opacity:.75;padding:12px 16px;font-weight:600;border-radius:12px 12px 0 0;min-height:44px;cursor:pointer;flex:none}
-.tab[aria-selected=true]{background:var(--bg);color:var(--blue);opacity:1}
-main{padding:20px max(5vw,16px,env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(5vw,16px,env(safe-area-inset-left));background:var(--bg);min-height:80vh}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tools input,.tools select{flex:1 1 160px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px}
-.note{font-size:13px;color:var(--soft);margin:0 0 12px}
-.slip{background:var(--paper);border-radius:6px 6px 18px 18px;padding:6px 0}
-.dish+.dish{border-top:1.5px dashed var(--line)}
-.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 18px;min-height:64px;width:100%;text-align:left;background:none;border:0;cursor:pointer}
-.dish:hover{background:color-mix(in srgb,var(--blue) 7%,transparent)}
-.dname{font:400 21px/1.15 Gloock,Georgia,serif;color:var(--blue)}
-.dmeta{font-size:14px;color:var(--soft);grid-column:1}
-.avg{grid-row:1/3;grid-column:2;text-align:right}
-.avg b{display:block;font:400 30px/1 Gloock,Georgia,serif}
-.avg small{font-size:13px;color:var(--soft);white-space:nowrap}
-.faces{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.face{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
-.face.no{background:transparent!important;border:1.5px dashed var(--line);color:var(--soft)}
-.empty{padding:40px 20px;text-align:center;color:var(--soft)}
-.empty strong{display:block;color:var(--ink);font:400 24px/1.2 Gloock,serif;margin-bottom:6px}
-.fab{position:fixed;right:max(5vw,16px);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--gold);color:var(--goldInk);border:0;border-radius:999px;padding:16px 22px;font-weight:700;font-size:17px;box-shadow:0 6px 18px rgba(20,26,51,.25);cursor:pointer;min-height:56px}
-.card{border-bottom:1.5px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.card h3{margin:0;font:400 22px/1.2 Gloock,serif;color:var(--blue)}
-.card p{margin:2px 0 0;color:var(--soft);font-size:14px}
-.btn{border:1.5px solid var(--blue);background:none;color:var(--blue);border-radius:12px;padding:10px 16px;font-weight:600;min-height:44px;cursor:pointer}
-.btn.fill{background:var(--blue);color:var(--blueInk)}
-.btn.warn{border-color:var(--danger);color:var(--danger)}
-.btn.link{border:0;padding:10px 6px;text-decoration:underline}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sec{margin-top:28px}.sec h2{font:400 26px/1.1 Gloock,serif;margin:0 0 8px}
-.sheet{position:fixed;inset:0;background:rgba(10,14,35,.55);display:none;align-items:flex-end;justify-content:center;z-index:10;padding:0}
-.sheet.open{display:flex}
-.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px max(4vw,18px) calc(28px + env(safe-area-inset-bottom));animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(30px);opacity:.4}}
-@media(prefers-reduced-motion:reduce){.panel{animation:none}}
-@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px}}
-.panel h2{font:400 30px/1.1 Gloock,serif;margin:0;color:var(--blue);text-wrap:balance}
-label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-.field{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px}
-textarea.field{min-height:84px;resize:vertical}
-.stars{display:flex;gap:6px}
-.star{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:400 22px Gloock,serif;cursor:pointer;color:var(--soft)}
-.star[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--goldInk)}
-.rev{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1.5px solid var(--line)}
-.rev .face{width:36px;height:36px;font-size:15px;grid-row:1/3}
-.rev p{margin:0;grid-column:2/4;color:var(--ink)}
-.rev .sc{font:400 22px Gloock,serif;color:var(--blue)}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:none;gap:10px;align-items:center;z-index:20;max-width:92vw}
-.toast.show{display:flex}.toast button{background:none;border:0;color:var(--gold);font-weight:700;min-height:40px;cursor:pointer}
-.err{color:var(--danger);font-size:14px;min-height:1em;margin:6px 0 0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Assaggi tra amici</title>
+
+  <!-- Installazione come app su iPhone (Aggiungi alla schermata Home) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Assaggi">
+  <meta name="theme-color" content="#1f3fbf">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="head">
-    <h1>Assaggi tra amici</h1>
-    <div class="who"><span>Stai votando come</span><select id="me" aria-label="Chi sei"></select></div>
+  <header class="top">
+    <div class="wrap">
+      <div class="head">
+        <h1>Assaggi tra amici</h1>
+        <div class="who">
+          <span>Stai votando come</span>
+          <select id="person-picker" aria-label="Chi sei"></select>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-view="piatti">Piatti</button>
+        <button class="tab" role="tab" data-view="ristoranti">Ristoranti</button>
+        <button class="tab" role="tab" data-view="amici">Amici e dati</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap" id="view"></div>
+  </main>
+
+  <button class="fab" id="add-dish">+ Aggiungi piatto</button>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="panel" id="sheet-panel"></div>
   </div>
-  <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" data-v="piatti" aria-selected="true">Piatti</button>
-    <button class="tab" role="tab" data-v="ristoranti" aria-selected="false">Ristoranti</button>
-    <button class="tab" role="tab" data-v="amici" aria-selected="false">Amici e dati</button>
-  </nav>
-</div></header>
-<main><div class="wrap" id="view"></div></main>
-<button class="fab" id="fab">+ Aggiungi piatto</button>
-<div class="sheet" id="sheet" aria-modal="true" role="dialog"><div class="panel" id="panel"></div></div>
-<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Annulla</button></div>
-<script>
-{
-const KEY='assaggi.v1';
-const COLORS=['#1f3fbf','#c2185b','#2e7d32','#e65100','#6a1b9a','#00838f','#5d4037','#ad1457'];
-const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=s=>document.querySelector(s);
-const today=()=>new Date().toISOString().slice(0,10);
-const fmtD=d=>{try{return new Date(d+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}};
 
-function sample(){
-  const p=[{id:'p1',name:'Giulia',color:COLORS[0]},{id:'p2',name:'Marco',color:COLORS[1]},{id:'p3',name:'Sara',color:COLORS[2]}];
-  const r=[{id:'r1',name:'Trattoria da Enzo',city:'Roma'},{id:'r2',name:'Osteria del Ponte',city:'Bologna'}];
-  const d=[{id:'d1',rid:'r1',name:'Cacio e pepe',date:'2026-11-14',by:'p1',sample:1},
-           {id:'d2',rid:'r1',name:'Carciofi alla giudia',date:'2026-11-14',by:'p2',sample:1},
-           {id:'d3',rid:'r2',name:'Tortellini in brodo',date:'2026-11-28',by:'p3',sample:1}];
-  const v=[{did:'d1',pid:'p1',s:5,c:'Cremosa, pepe giusto. Da rifare.',t:1},{did:'d1',pid:'p2',s:4,c:'Un filo salata.',t:2},
-           {did:'d2',pid:'p2',s:5,c:'Croccanti fuori, teneri dentro.',t:3},{did:'d2',pid:'p3',s:3,c:'',t:4},
-           {did:'d3',pid:'p3',s:4,c:'Brodo ottimo, porzione piccola.',t:5},{did:'d3',pid:'p1',s:4,c:'',t:6}];
-  return {people:p,rests:r,dishes:d,votes:v,me:'p1'};
-}
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.people)S=sample();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let view=(location.hash||'').slice(1)||'piatti', q='', fr='', sort='recenti', undo=null;
-
-const person=id=>S.people.find(p=>p.id===id);
-const rest=id=>S.rests.find(r=>r.id===id);
-const votesOf=did=>S.votes.filter(v=>v.did===did);
-const avgOf=did=>{const v=votesOf(did);return v.length?v.reduce((a,b)=>a+b.s,0)/v.length:null};
-const face=(p,cls='')=>p?`<span class="face ${cls}" style="background:${esc(p.color)}" title="${esc(p.name)}">${esc(p.name.slice(0,1).toUpperCase())}</span>`:'';
-const one=n=>n==null?'–':n.toFixed(1).replace('.',',');
-
-function renderMe(){
-  $('#me').innerHTML=S.people.map(p=>`<option value="${esc(p.id)}"${p.id===S.me?' selected':''}>${esc(p.name)}</option>`).join('');
-}
-$('#me').onchange=e=>{S.me=e.target.value;save();render()};
-
-function render(){
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===view));
-  $('#fab').style.display=view==='amici'?'none':'';
-  ({piatti:vPiatti,ristoranti:vRist,amici:vAmici}[view]||vPiatti)();
-}
-function vPiatti(){
-  let list=S.dishes.filter(d=>(!fr||d.rid===fr)&&(!q||(d.name+' '+(rest(d.rid)?.name||'')).toLowerCase().includes(q.toLowerCase())));
-  if(sort==='voto')list.sort((a,b)=>(avgOf(b.id)??-1)-(avgOf(a.id)??-1));
-  else if(sort==='davotare')list.sort((a,b)=>(votesOf(a.id).some(v=>v.pid===S.me)?1:0)-(votesOf(b.id).some(v=>v.pid===S.me)?1:0));
-  else list.sort((a,b)=>b.date.localeCompare(a.date));
-  const hasSample=S.dishes.some(d=>d.sample);
-  $('#view').innerHTML=`
-  <div class="tools">
-    <input id="q" type="search" placeholder="Cerca un piatto o un ristorante" value="${esc(q)}" aria-label="Cerca">
-    <select id="fr" aria-label="Filtra per ristorante"><option value="">Tutti i ristoranti</option>${S.rests.map(r=>`<option value="${esc(r.id)}"${r.id===fr?' selected':''}>${esc(r.name)}</option>`).join('')}</select>
-    <select id="sort" aria-label="Ordina"><option value="recenti">Più recenti</option><option value="voto">Voto più alto</option><option value="davotare">Da votare per me</option></select>
+  <div class="toast" id="toast" role="status">
+    <span id="toast-message"></span>
+    <button id="toast-undo">Annulla</button>
   </div>
-  ${hasSample?`<p class="note">Questi sono piatti di esempio. <button class="btn link" id="clr">Cancella gli esempi</button></p>`:''}
-  ${list.length?`<div class="slip">${list.map(d=>{const vs=votesOf(d.id),a=avgOf(d.id),r=rest(d.rid);
-    return `<button class="dish" data-d="${esc(d.id)}">
-      <span class="dname">${esc(d.name)}</span>
-      <span class="avg"><b>${one(a)}</b><small>${vs.length} vot${vs.length===1?'o':'i'}</small></span>
-      <span class="dmeta">${esc(r?.name||'Ristorante eliminato')} · ${fmtD(d.date)}
-        <span class="faces">${S.people.map(p=>{const v=vs.find(x=>x.pid===p.id);return v?face(p):face(p,'no')}).join('')}</span></span>
-    </button>`}).join('')}</div>`
-  :`<div class="empty"><strong>${S.dishes.length?'Nessun piatto trovato':'Nessun piatto ancora'}</strong>${S.dishes.length?'Prova a cambiare la ricerca o il filtro.':'Tocca “Aggiungi piatto” dopo la prossima cena.'}</div>`}`;
-  $('#sort').value=sort;
-  $('#q').oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;vPiatti();const i=$('#q');i.focus();i.setSelectionRange(pos,pos)};
-  $('#fr').onchange=e=>{fr=e.target.value;vPiatti()};
-  $('#sort').onchange=e=>{sort=e.target.value;vPiatti()};
-  if($('#clr'))$('#clr').onclick=()=>{const old=JSON.stringify(S);const ids=S.dishes.filter(d=>d.sample).map(d=>d.id);
-    S.dishes=S.dishes.filter(d=>!d.sample);S.votes=S.votes.filter(v=>!ids.includes(v.did));
-    S.rests=S.rests.filter(r=>S.dishes.some(d=>d.rid===r.id));save();toast('Esempi cancellati',old);render()};
-  document.querySelectorAll('.dish').forEach(b=>b.onclick=()=>openDish(b.dataset.d));
-}
-function vRist(){
-  const rs=S.rests.map(r=>{const ds=S.dishes.filter(d=>d.rid===r.id);const as=ds.map(d=>avgOf(d.id)).filter(x=>x!=null);
-    return {...r,n:ds.length,a:as.length?as.reduce((x,y)=>x+y,0)/as.length:null,best:ds.sort((x,y)=>(avgOf(y.id)??0)-(avgOf(x.id)??0))[0]}}).sort((a,b)=>(b.a??-1)-(a.a??-1));
-  $('#view').innerHTML=rs.length?rs.map(r=>`<div class="card"><div><h3>${esc(r.name)}</h3>
-    <p>${esc(r.city||'')}${r.city?' · ':''}${r.n} piatt${r.n===1?'o':'i'}${r.best?` · il migliore: ${esc(r.best.name)}`:''}</p></div>
-    <div class="row"><span class="dname">${one(r.a)}</span><button class="btn" data-see="${esc(r.id)}">Vedi piatti</button><button class="btn link" data-er="${esc(r.id)}">Modifica</button></div></div>`).join('')
-    :`<div class="empty"><strong>Nessun ristorante</strong>Si aggiungono insieme al primo piatto.</div>`;
-  document.querySelectorAll('[data-see]').forEach(b=>b.onclick=()=>{fr=b.dataset.see;go('piatti')});
-  document.querySelectorAll('[data-er]').forEach(b=>b.onclick=()=>editRest(b.dataset.er));
-}
-function vAmici(){
-  $('#view').innerHTML=`
-  <section><h2 class="sec" style="margin-top:0">Amici</h2>
-    ${S.people.map(p=>`<div class="card"><div class="row">${face(p)}<h3>${esc(p.name)}</h3></div>
-      <p>${S.votes.filter(v=>v.pid===p.id).length} voti dati</p>
-      <div class="row"><button class="btn link" data-rn="${esc(p.id)}">Rinomina</button>${S.people.length>1?`<button class="btn link" data-rm="${esc(p.id)}">Rimuovi</button>`:''}</div></div>`).join('')}
-    <form id="addp" class="row" style="margin-top:14px"><input class="field" id="pname" placeholder="Nome di un amico" style="flex:1 1 200px" aria-label="Nome nuovo amico"><button class="btn fill">Aggiungi amico</button></form>
-  </section>
-  <section class="sec"><h2>Condividi con gli amici</h2>
-    <p>Tutto resta su questo dispositivo, senza cloud. Per mettere insieme i voti di più telefoni, copia i dati e mandali a un amico: lui li incolla qui sotto e l’app unisce piatti e voti senza cancellare i suoi.</p>
-    <div class="row"><button class="btn fill" id="copy">Copia i miei dati</button><label class="btn" style="margin:0;display:inline-flex;align-items:center">Importa da file<input type="file" id="file" accept=".json,.txt,application/json" hidden></label></div>
-    <label for="paste">Incolla i dati ricevuti</label>
-    <textarea class="field" id="paste" placeholder="Incolla qui il testo che ti hanno mandato"></textarea>
-    <p class="err" id="perr"></p>
-    <button class="btn" id="imp">Unisci i dati</button>
-  </section>
-  <section class="sec"><h2>Backup</h2><p>I dati vivono solo in questa app. Ogni tanto tocca “Copia i miei dati” e incollali in una nota: è il tuo backup. Per ripristinarlo, incollalo nel riquadro qui sopra.</p></section>
-  <section class="sec"><h2>Ricomincia</h2><p>Cancella tutto ciò che è salvato su questo dispositivo.</p><button class="btn warn" id="wipe">Cancella tutto</button></section>`;
-  $('#addp').onsubmit=e=>{e.preventDefault();const n=$('#pname').value.trim();if(!n)return;
-    S.people.push({id:uid(),name:n,color:COLORS[S.people.length%COLORS.length]});save();renderMe();vAmici()};
-  document.querySelectorAll('[data-rn]').forEach(b=>b.onclick=()=>askText('Rinomina',person(b.dataset.rn).name,v=>{person(b.dataset.rn).name=v;save();renderMe();vAmici()}));
-  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const old=JSON.stringify(S),id=b.dataset.rm;
-    S.people=S.people.filter(p=>p.id!==id);S.votes=S.votes.filter(v=>v.pid!==id);if(S.me===id)S.me=S.people[0].id;save();renderMe();toast('Amico rimosso',old);vAmici()});
-  $('#copy').onclick=async()=>{const t=JSON.stringify({assaggi:1,...S,me:undefined});
-    try{await navigator.clipboard.writeText(t);toast('Dati copiati: incollali in un messaggio')}catch(e){$('#paste').value=t;$('#paste').select();toast('Seleziona e copia il testo qui sotto')}};
-  $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('#paste').value=t;doImport()})};
-  $('#imp').onclick=doImport;
-  $('#wipe').onclick=()=>{const old=JSON.stringify(S);S={people:[{id:uid(),name:'Io',color:COLORS[0]}],rests:[],dishes:[],votes:[]};S.me=S.people[0].id;save();renderMe();toast('Tutto cancellato',old);go('piatti')};
-}
-function doImport(){
-  let d;try{d=JSON.parse($('#paste').value)}catch(e){$('#perr').textContent='Il testo non è valido. Incolla esattamente ciò che ti hanno mandato.';return}
-  if(!d||!Array.isArray(d.dishes)||!Array.isArray(d.votes)){$('#perr').textContent='Questi non sembrano dati di Assaggi tra amici.';return}
-  const old=JSON.stringify(S);
-  const by=(arr,k)=>Object.fromEntries(arr.map(x=>[k(x),x]));
-  const merge=(a,b,k,keep=(x,y)=>x)=>{const m=by(a,k);for(const y of b||[]){const x=m[k(y)];m[k(y)]=x?keep(x,y):y}return Object.values(m)};
-  S.people=merge(S.people,d.people,x=>x.id);S.rests=merge(S.rests,d.rests,x=>x.id);S.dishes=merge(S.dishes,d.dishes,x=>x.id);
-  S.votes=merge(S.votes,d.votes,x=>x.did+'|'+x.pid,(x,y)=>(y.t||0)>(x.t||0)?y:x);
-  save();renderMe();toast('Dati uniti',old);go('piatti');
-}
-function openDish(id){
-  const d=S.dishes.find(x=>x.id===id);if(!d)return;const r=rest(d.rid),vs=votesOf(id),mine=vs.find(v=>v.pid===S.me);
-  let score=mine?.s||0;
-  openSheet(`<h2>${esc(d.name)}</h2><p class="note" style="margin-top:6px">${esc(r?.name||'')} · ${fmtD(d.date)} · aggiunto da ${esc(person(d.by)?.name||'qualcuno')}</p>
-    <div style="font:400 44px/1 Gloock,serif;margin:6px 0">${one(avgOf(id))} <span style="font:500 15px Figtree,sans-serif;color:var(--soft)">media su ${vs.length}</span></div>
-    ${vs.sort((a,b)=>b.t-a.t).map(v=>{const p=person(v.pid);return p?`<div class="rev">${face(p)}<strong>${esc(p.name)}</strong><span class="sc">${v.s}/5</span>${v.c?`<p>${esc(v.c)}</p>`:''}</div>`:''}).join('')||'<p class="note">Nessun voto ancora.</p>'}
-    <form id="vf"><label>Il voto di ${esc(person(S.me)?.name||'')}</label>${starsHTML(score)}
-    <label for="vc">Commento</label><textarea class="field" id="vc" placeholder="Com’era?">${esc(mine?.c||'')}</textarea><p class="err" id="verr"></p>
-    <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn fill">${mine?'Aggiorna voto':'Salva voto'}</button>
-    <div class="row"><button type="button" class="btn link" id="edd">Modifica piatto</button><button type="button" class="btn link" id="del">Elimina piatto</button><button type="button" class="btn link" id="cls">Chiudi</button></div></div></form>`);
-  bindStars(v=>score=v);
-  $('#vf').onsubmit=e=>{e.preventDefault();if(!score){$('#verr').textContent='Scegli un voto da 1 a 5.';return}
-    S.votes=S.votes.filter(v=>!(v.did===id&&v.pid===S.me));S.votes.push({did:id,pid:S.me,s:score,c:$('#vc').value.trim(),t:Date.now()});
-    save();closeSheet();toast(mine?'Voto aggiornato':'Voto salvato');render()};
-  $('#cls').onclick=closeSheet;
-  $('#edd').onclick=()=>dishForm(d);
-  $('#del').onclick=()=>{const old=JSON.stringify(S);S.dishes=S.dishes.filter(x=>x.id!==id);S.votes=S.votes.filter(v=>v.did!==id);save();closeSheet();toast('Piatto eliminato',old);render()};
-}
-const starsHTML=s=>`<div class="stars" role="group" aria-label="Voto">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-s="${n}" aria-pressed="${n<=s}" aria-label="${n} su 5">${n}</button>`).join('')}</div>`;
-function bindStars(cb){document.querySelectorAll('.star').forEach(b=>b.onclick=()=>{const s=+b.dataset.s;document.querySelectorAll('.star').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s<=s));cb(s)})}
-function dishForm(d){
-  const isNew=!d;let score=0;
-  openSheet(`<h2>${isNew?'Nuovo piatto':'Modifica piatto'}</h2><form id="df">
-    <label for="fn">Piatto</label><input class="field" id="fn" value="${esc(d?.name||'')}" placeholder="Es. Amatriciana" autocomplete="off">
-    <label for="fr2">Ristorante</label><select class="field" id="fr2">${S.rests.map(r=>`<option value="${esc(r.id)}"${r.id===(d?.rid||fr)?' selected':''}>${esc(r.name)}</option>`).join('')}<option value="__new"${S.rests.length?'':' selected'}>+ Nuovo ristorante</option></select>
-    <div id="nr" hidden><label for="frn">Nome del ristorante</label><input class="field" id="frn" placeholder="Es. Osteria da Gino"><label for="frc">Città</label><input class="field" id="frc" placeholder="Facoltativa"></div>
-    <label for="fd">Data</label><input class="field" type="date" id="fd" value="${esc(d?.date||today())}">
-    ${isNew?`<label>Il tuo voto (${esc(person(S.me)?.name||'')})</label>${starsHTML(0)}<label for="fc">Commento</label><textarea class="field" id="fc" placeholder="Facoltativo"></textarea>`:''}
-    <p class="err" id="ferr"></p>
-    <div class="row" style="margin-top:10px"><button class="btn fill">${isNew?'Aggiungi piatto':'Salva modifiche'}</button><button type="button" class="btn link" id="cls">Annulla</button></div></form>`);
-  const sync=()=>$('#nr').hidden=$('#fr2').value!=='__new';sync();$('#fr2').onchange=sync;
-  if(isNew)bindStars(v=>score=v);
-  $('#cls').onclick=closeSheet;
-  $('#df').onsubmit=e=>{e.preventDefault();const name=$('#fn').value.trim();let rid=$('#fr2').value;
-    if(!name){$('#ferr').textContent='Scrivi il nome del piatto.';return}
-    if(rid==='__new'){const rn=$('#frn').value.trim();if(!rn){$('#ferr').textContent='Scrivi il nome del ristorante.';return}
-      const ex=S.rests.find(r=>r.name.toLowerCase()===rn.toLowerCase());rid=ex?ex.id:uid();if(!ex)S.rests.push({id:rid,name:rn,city:$('#frc').value.trim()})}
-    if(isNew){const id=uid();S.dishes.push({id,rid,name,date:$('#fd').value||today(),by:S.me});
-      if(score)S.votes.push({did:id,pid:S.me,s:score,c:$('#fc').value.trim(),t:Date.now()})}
-    else Object.assign(d,{name,rid,date:$('#fd').value||d.date,sample:undefined});
-    save();closeSheet();toast(isNew?'Piatto aggiunto':'Modifiche salvate');render()};
-  setTimeout(()=>$('#fn').focus(),50);
-}
-function editRest(id){const r=rest(id);
-  openSheet(`<h2>Modifica ristorante</h2><form id="rf"><label for="rn">Nome</label><input class="field" id="rn" value="${esc(r.name)}"><label for="rc">Città</label><input class="field" id="rc" value="${esc(r.city||'')}">
-  <div class="row" style="margin-top:14px"><button class="btn fill">Salva modifiche</button><button type="button" class="btn link" id="rdel">Elimina ristorante e piatti</button><button type="button" class="btn link" id="cls">Annulla</button></div></form>`);
-  $('#cls').onclick=closeSheet;
-  $('#rf').onsubmit=e=>{e.preventDefault();const n=$('#rn').value.trim();if(!n)return;r.name=n;r.city=$('#rc').value.trim();save();closeSheet();toast('Modifiche salvate');render()};
-  $('#rdel').onclick=()=>{const old=JSON.stringify(S);const ids=S.dishes.filter(d=>d.rid===id).map(d=>d.id);
-    S.rests=S.rests.filter(x=>x.id!==id);S.dishes=S.dishes.filter(d=>d.rid!==id);S.votes=S.votes.filter(v=>!ids.includes(v.did));if(fr===id)fr='';save();closeSheet();toast('Ristorante eliminato',old);render()};
-}
-function askText(title,val,cb){openSheet(`<h2>${esc(title)}</h2><form id="tf"><input class="field" id="tv" value="${esc(val)}" style="margin-top:14px" aria-label="${esc(title)}"><div class="row" style="margin-top:14px"><button class="btn fill">Salva</button><button type="button" class="btn link" id="cls">Annulla</button></div></form>`);
-  $('#cls').onclick=closeSheet;$('#tf').onsubmit=e=>{e.preventDefault();const v=$('#tv').value.trim();if(v){cb(v);closeSheet()}};setTimeout(()=>$('#tv').select(),50)}
-let lastFocus=null;
-function openSheet(html){lastFocus=document.activeElement;$('#panel').innerHTML=html;$('#sheet').classList.add('open');setTimeout(()=>$('#panel').querySelector('input,textarea,button')?.focus({preventScroll:true}),30)}
-function closeSheet(){$('#sheet').classList.remove('open');lastFocus?.focus?.()}
-$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('open'))closeSheet()});
-let tt;
-function toast(msg,old){$('#tmsg').textContent=msg;undo=old||null;$('#tundo').style.display=old?'':'none';$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),5000)}
-$('#tundo').onclick=()=>{if(undo){S=JSON.parse(undo);save();renderMe();render()}$('#toast').classList.remove('show')};
-function go(v){view=v;try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}render()}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
-window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view){view=v;render()}});
-$('#fab').onclick=()=>dishForm(null);
-renderMe();render();
-try{navigator.storage?.persist?.()}catch(e){}
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-</script>
+
+  <script src="app.js?v=3"></script>
 </body>
 </html>
